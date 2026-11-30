@@ -1548,3 +1548,39 @@ Perform preflight verification only.
 * Report any unavailable evidence explicitly.
 
 Stop after preflight verification and wait for my approval.
+
+...
+
+Preflight verification is accepted.
+
+Proceed with the controlled migration benchmark for MD_CHINA_GAS_DEMAND_POWER_C1_SI using the existing isolated benchmark workspace.
+
+Decisions:
+
+* Use the existing source evidence with –skip-download.
+* Exclude only the Temp zone. Confirm whether this matches the previous baseline.
+* Read-only access to the relevant session debug log is approved for verifying agent invocation, model, reasoning effort, context size and usage metrics. Do not expose secrets or unrelated session information.
+* Retain Claude Opus 5.5, Max reasoning and 872K context.
+
+Record historical source parity as unverified. Treat this as a comparative benchmark rather than an exact like-for-like benchmark.
+
+Follow the existing Dataiku Databricks Migration agent workflow strictly.
+
+Requirements:
+
+* Preserve all Phase A and B changes.
+* Use the existing 23 skills and Dataiku Zone Converter subagent.
+* Follow the existing terminal command approval gates.
+* Capture total migration duration, per-zone duration, token consumption, tool calls, repeated file reads, retries and failures.
+* Verify actual parent-agent, subagent and relevant skill invocation wherever observable.
+* Preserve the existing PySpark code-generation and job-JSON workflow.
+* Perform only permitted static checks.
+* Do not create Databricks bundles.
+* Do not execute business transformation code, local Spark or remote Databricks jobs.
+* Do not deploy, transfer, commit or push anything.
+* Do not implement Phase C or D.
+* Do not modify the original migration repository or existing generated business projects.
+
+Start with offline Step 1 analysis and present the Step 2 project assessment before proceeding to code generation.
+
+Stop at that checkpoint and wait for my approval.
