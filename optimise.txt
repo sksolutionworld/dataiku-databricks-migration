@@ -1,0 +1,220 @@
+Dataiku-to-Databricks Migration — Existing Inventory Assessment
+
+Background
+
+We have already analyzed 230 Dataiku project export ZIP files for our approved migration scope of 227 projects.
+
+Our existing dashboards report:
+
+* 227 planned migration projects
+* 15 migration waves
+* 436 planned prerequisites
+* 6,784 recipes across 225 projects
+* 27 recipe types
+* 5,525 visual recipes
+* 918 code recipes
+* 2,838 Prepare recipes
+* 10,392 Prepare processor steps
+
+We have a separate Dataiku-to-Databricks Migration Agent repository containing custom agents, skills, instructions, templates and a migration framework.
+
+During a recent migration session review, we identified excessive migration execution time caused by:
+
+* Repeated reasoning about Dataiku recipe and processor semantics.
+* Repeated investigation of null, empty-string, NaN and NaT handling.
+* GREL expression interpretation.
+* Datatype conversions and timezone handling.
+* Join, sampling and filter configurations.
+* Prepare Fold processor behavior.
+* Python and pandas transformation semantics.
+* Repeated reading of large files and recipe configurations.
+* Excessive context and token consumption.
+
+Our objective is to complete the migration of 227 projects with three developers by 31 March 2027.
+
+Objective
+
+Assess the existing Dataiku ZIP Analyzer repository and identify what migration intelligence is already available and can potentially be reused to optimize our Migration Agent.
+
+We want to reuse existing analysis rather than duplicate work or introduce unnecessary components.
+
+Existing outputs
+
+Review the following existing files and directories:
+
+* output/inventory.json
+* output/inventory.csv
+* output/project_summary.csv
+* output/projects/
+* output/recipes.html
+* output/datasets.html
+* output/dependencies.html
+* output/scenarios.html
+* output/waves.html
+* output/status.html
+* output/index.html
+
+Also review the existing extraction scripts, data structures and dashboard generation logic.
+
+Assessment requirements
+
+1. Existing repository capabilities
+
+Identify:
+
+* Existing extraction and analysis scripts.
+* What information is extracted from Dataiku ZIP files.
+* How extracted information is structured and stored.
+* Which structured data sources are used to generate each dashboard.
+* Which existing components and outputs can be reused.
+
+2. Recipe-level information
+
+Determine whether the existing inventory contains:
+
+* Recipe types and counts.
+* Recipe names and project keys.
+* Complete recipe configurations and settings.
+* Recipe inputs and outputs.
+* Flow zone information.
+* Execution engine information.
+* Empty recipes and no-op transformations.
+* Cross-project recipe dependencies.
+
+3. Prepare processor information
+
+Determine whether the existing inventory contains:
+
+* Processor types.
+* Processor parameters and configurations.
+* Processor execution order.
+* GREL expressions, functions and operators.
+* Fold processor configurations.
+* Null and empty-value handling configurations.
+* Date and timezone configurations.
+* Datatype conversion settings.
+* Enabled and disabled processor steps.
+
+4. Other recipe configurations
+
+Assess the availability of detailed configurations for:
+
+* Join
+* Group
+* Stack
+* Sample and Filter
+* Window
+* Distinct
+* Sync
+* Pivot
+* Other identified recipe types
+
+5. Code recipe information
+
+Determine whether the existing inventory contains:
+
+* Python source code.
+* SQL source code.
+* Other code recipe languages.
+* Python imports and library dependencies.
+* Dataiku API usage.
+* Pandas transformation patterns.
+* External system integrations.
+* Input and output dataset references.
+
+6. Dataset and schema information
+
+Determine the availability of:
+
+* Dataset types.
+* Dataset schemas.
+* Column names and datatypes.
+* Connection references.
+* Physical table names.
+* Catalog and schema references.
+* Shared datasets.
+* Cross-project dataset references.
+* External and managed datasets.
+
+7. Scenario and scheduling information
+
+Determine the availability of:
+
+* Scenario configurations.
+* Active and inactive scenarios.
+* Trigger types.
+* Time-based schedules.
+* Dataset modification triggers.
+* Scenario execution steps.
+* Scenario dependencies.
+
+8. Migration scope reconciliation
+
+Reconcile the following counts:
+
+* 230 exported Dataiku projects.
+* 227 approved migration projects.
+* 225 projects containing recipes.
+* 6,784 recipes.
+
+Identify whether the reported recipe counts include projects outside the approved migration scope.
+
+Identify projects without recipes and explain the differences using available evidence.
+
+Do not make assumptions where information is missing.
+
+Expected report
+
+Provide a consolidated assessment table containing:
+
+Information category	Availability	Source file	JSON field or structure	Existing extraction script	Potential migration usefulness	Additional extraction required
+
+Classify availability as:
+
+* Complete
+* Partial
+* Missing
+* Requires verification
+
+Also provide:
+
+1. Executive summary.
+2. Existing reusable information.
+3. Missing information.
+4. Existing extraction capabilities that can be reused.
+5. Information requiring additional ZIP extraction.
+6. Information requiring Recipe Details API acquisition.
+7. Information requiring Dataiku documentation or runtime verification.
+8. Migration scope reconciliation.
+9. Prioritized recommendations for the next assessment step.
+
+Strict constraints
+
+* Perform a read-only assessment only.
+* Do not modify or create any files.
+* Do not regenerate existing dashboards.
+* Do not re-extract all ZIP files unnecessarily.
+* Do not create new agents, skills, scripts or utilities.
+* Do not perform recipe conversion.
+* Do not load the entire inventory.json or large HTML files into the AI context.
+* Use targeted programmatic inspection, aggregation and sampling wherever possible.
+* Do not perform individual AI-based analysis of every project.
+* Avoid excessive reasoning, repeated file reads and duplicated work.
+* Do not expose credentials, secrets or sensitive business data.
+* Distinguish observed recipe configurations from verified Dataiku runtime semantics.
+* Do not treat inferred behavior as an approved conversion rule.
+* Do not deploy, commit or push anything.
+
+Repository boundary
+
+The Dataiku-to-Databricks Migration Agent is maintained in a separate repository.
+
+For this step, focus exclusively on the current dataiku-zip-analyzer repository and its existing structured inventory.
+
+The Migration Agent repository path will be provided during a subsequent cross-repository knowledge gap assessment.
+
+Do not make assumptions about the existing Migration Agent implementation or propose specific changes to its files at this stage.
+
+Complete only this assessment, present the findings and stop.
+
+Wait for my explicit approval before proceeding to the next step.
