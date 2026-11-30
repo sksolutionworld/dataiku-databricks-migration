@@ -1154,3 +1154,108 @@ Strict constraints
 Complete Step 5 and stop.
 
 Wait for explicit approval before implementing the first batch of changes.
+
+........
+
+Step 6 — Approved Implementation of Phase A and Phase B
+
+Step 5 has been reviewed.
+
+Approval is granted to implement Phase A and Phase B only.
+
+Do not repeat the previous portfolio analysis, semantic assessment or implementation planning.
+
+Implementation scope
+
+Apply changes only to the existing Migration Agent repository.
+
+The ZIP Analyzer repository and its generated inventory must remain unchanged.
+
+Before modifying files, confirm the target repository path, current branch and Git working-tree status. Do not overwrite existing user changes.
+
+Phase A — Mandatory correctness improvements
+
+Implement the approved targeted changes:
+
+1. Verify the Migration Agent, Zone Converter Agent and skill invocation configuration. Reuse available session evidence. Do not claim successful runtime invocation based only on configuration inspection.
+2. Correct inaccurate deterministic capability reporting while preserving existing disposition and review-routing compatibility.
+3. Preserve processor execution order and inherited disabled-group state. Prevent disabled processors from becoming executable operations while retaining original source evidence for audit.
+4. Improve existing schema validation to compare column names, data types and order, including special-character column names.
+5. Ensure missing, unknown or NOT_TESTED required validation checks cannot be reported as successful. Preserve existing tolerance rules and optional-check behavior.
+6. Add focused regression tests using existing test structures.
+
+Do not activate the generic deterministic renderer.
+
+Phase B — Existing skill enhancement
+
+Enhance only the existing Prepare, Join and Python skills.
+
+Use the evidence collected during Steps 2, 3 and 4.
+
+Prepare skill:
+
+* GREL null, blank, error and coercion behavior.
+* GREL versus Spark coalesce semantics.
+* Column selection, renaming and ordering.
+* Date parsing and timezone handling.
+* Disabled processors and disabled groups.
+* Explicit review requirements for unsupported or ambiguous configurations.
+
+Join skill:
+
+* Explicit virtualInputs and input-index resolution.
+* rightLimit configuration and enabled-state handling.
+* Duplicate-key multiplicity.
+* Null-key behavior.
+* Preservation of configured outputs.
+
+Python skill:
+
+* pandas groupby and merge semantics.
+* NaN, NaT and null differences.
+* Data type and timezone conversions.
+* Dynamic dataset references.
+* Multiple outputs and write_with_schema behavior.
+
+Keep all skill additions concise, evidence-backed and nonduplicative.
+
+Clearly distinguish documentation-supported behavior from runtime-verified conversion rules.
+
+Testing
+
+Run focused local unit tests, static checks and existing regression tests that do not require Spark or external services.
+
+Do not start local Spark, execute business recipes or connect to remote Dataiku or Databricks environments.
+
+Report tests requiring separate runtime approval.
+
+Strict constraints
+
+* No new agents, skills or repositories.
+* No architectural redesign.
+* No Phase C deterministic pilot implementation or activation.
+* No Phase D speculative performance changes.
+* No model configuration changes.
+* No bundle structure changes.
+* No changes to generated business project code.
+* No automatic deployment or execution.
+* No commits or pushes.
+* No unrelated refactoring.
+* Preserve all existing working functionality.
+
+Completion report
+
+Provide:
+
+1. Files modified and exact reasons.
+2. Before-and-after behavior.
+3. Tests added or updated.
+4. Test results.
+5. Remaining runtime verification requirements.
+6. Regression risks.
+7. Git diff summary.
+8. Confirmation that Phase C and Phase D remain unimplemented.
+
+Implement Phase A and Phase B, complete the permitted tests, and stop.
+
+Wait for explicit approval before proceeding further.
