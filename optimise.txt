@@ -1530,3 +1530,21 @@ Proceed with the following:
 Do not start the actual migration, execute generated code, launch Spark, deploy, transfer files to the pipeline repository, commit or push.
 
 Stop after workspace preparation and provide a final readiness report for approval.
+
+......
+
+/migrate-dataiku-project MD_CHINA_GAS_DEMAND_POWER_C1_SI
+
+Perform preflight verification only.
+
+* Confirm whether the Dataiku Databricks Migration custom agent is actually invoked through this prompt.
+* Verify that its agent instructions are loaded and the Dataiku Zone Converter subagent is available.
+* Confirm the existing migration skills are discoverable.
+* Confirm Claude Opus 5.5, Max reasoning and 872K context settings wherever observable.
+* Use only the existing isolated benchmark workspace and selected project’s source evidence.
+* Preserve the existing code-generation and job-JSON workflow. No bundle creation.
+* Do not download, generate code, execute terminal commands, modify files, run Spark or connect to Databricks.
+* Report actual invocation evidence separately from configuration and discovery.
+* Report any unavailable evidence explicitly.
+
+Stop after preflight verification and wait for my approval.
