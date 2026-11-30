@@ -218,3 +218,229 @@ Do not make assumptions about the existing Migration Agent implementation or pro
 Complete only this assessment, present the findings and stop.
 
 Wait for my explicit approval before proceeding to the next step.
+
+
+................
+
+Step 2 — Portfolio-Level Recipe and Processor Pattern Analysis
+
+The Step 1 existing inventory assessment has been reviewed.
+
+Proceed with Step 2 only.
+
+Confirmed baseline
+
+Use the approved 227-project migration plan as the explicit scope filter.
+
+The previous assessment established:
+
+* 227 approved projects
+* 222 projects containing recipes
+* 6,670 in-scope recipes
+* 5,428 visual recipes
+* 905 code recipes
+* 2,789 Prepare recipes
+* 10,209 Prepare processor steps
+
+Exclude the three projects outside the approved migration plan from all primary statistics.
+
+Objective
+
+Identify recurring Dataiku recipe, processor and configuration patterns across the approved migration portfolio that can potentially reduce repeated reasoning and improve reuse within our existing Dataiku-to-Databricks Migration Agent.
+
+This is a pattern analysis exercise, not a conversion exercise.
+
+1. Recipe distribution
+
+Calculate the exact in-scope distribution of all recipe types.
+
+For each recipe type, report:
+
+* Recipe count.
+* Percentage of total recipes.
+* Number of affected projects.
+* Number of distinct configuration patterns where practical.
+* Potential for reusable conversion logic.
+* Areas requiring semantic verification.
+
+2. Prepare processor analysis
+
+Analyze the 10,209 in-scope Prepare processor steps programmatically.
+
+For each processor type, report:
+
+* Processor identifier.
+* Total occurrence count.
+* Enabled occurrence count.
+* Disabled occurrence count, including disabled groups.
+* Number of affected recipes.
+* Number of affected projects.
+* Percentage of enabled Prepare steps.
+* Common configuration variants.
+* Relevant parameter names.
+* Representative evidence references.
+
+Identify the top 10 and top 20 processor types and their cumulative coverage.
+
+Do not assume the previously identified 45 processor types across all exports are all present within the approved scope.
+
+3. Configuration pattern analysis
+
+Identify recurring configuration structures and meaningful variants for:
+
+* Prepare processors.
+* Join.
+* Group.
+* Sample and Filter.
+* Stack.
+* Window.
+* Distinct.
+* Sync.
+* Pivot.
+* Other frequently occurring recipe types.
+
+Normalize project-specific identifiers, column names and literal values only where appropriate for structural grouping.
+
+Preserve behavior-affecting settings, data types, operators, parameter values, processor order and missing-versus-explicit configuration distinctions.
+
+Do not merge configurations that may have different execution semantics.
+
+4. GREL expression analysis
+
+Using existing recorded expressions, identify:
+
+* Frequently occurring GREL functions.
+* Operators.
+* Nested function patterns.
+* Conditional expressions.
+* Date and timezone functions.
+* Null and empty-value handling.
+* Numeric and string conversions.
+* Complex or uncommon expression patterns.
+
+Report occurrence counts and affected recipes and projects.
+
+Use syntax-aware analysis where practical. Clearly label heuristic results and parsing limitations.
+
+Do not generate or approve equivalent PySpark expressions.
+
+5. Python recipe pattern analysis
+
+Analyze available in-scope Python source code without executing it.
+
+Use Python AST or existing static analysis capabilities where practical.
+
+Identify recurring:
+
+* Dataiku dataset read and write operations.
+* Pandas transformations.
+* Groupby and aggregation operations.
+* Merge and join operations.
+* Datatype conversions.
+* Null, NaN and NaT handling.
+* Date and timezone operations.
+* External integrations.
+* Multiple-input and multiple-output patterns.
+* Dynamic dataset references.
+* Custom libraries and dependencies.
+
+Report parsing failures and unsupported or dynamic patterns separately.
+
+Do not expose sensitive source code or business data.
+
+6. Simple conversion candidates
+
+Identify and count potential candidates for simplified or deterministic conversion, including:
+
+* Prepare recipes with zero steps.
+* Prepare recipes containing only disabled steps.
+* Simple single-processor recipes.
+* Frequently repeated processor configurations.
+* Simple Distinct recipes.
+* Simple Stack recipes.
+* Simple Sync recipes.
+* Other structurally repetitive recipes.
+
+Treat these strictly as candidates.
+
+Do not classify an empty payload or disabled processor configuration as a verified no-op without semantic evidence.
+
+7. High-risk configuration patterns
+
+Identify occurrences and affected projects involving:
+
+* Fold processor variants.
+* Null and empty-value handling.
+* NaN and NaT.
+* Datatype casting.
+* Date parsing and timezone handling.
+* GREL conditional and arithmetic expressions.
+* Join virtualInputs and input indexing.
+* Join limits.
+* Sampling and filtering.
+* Error-handling and discard-row settings.
+* Schema mismatches.
+* Multiple outputs.
+* Dynamic cross-project references.
+
+Distinguish observed configuration from inferred behavior.
+
+8. Prioritized optimization opportunities
+
+Rank potential optimization opportunities using:
+
+* Frequency.
+* Number of affected projects.
+* Configuration complexity.
+* Potential for reuse.
+* Semantic risk.
+* Verification requirements.
+
+Identify the smallest set of processor and recipe patterns that covers the largest proportion of the approved migration portfolio.
+
+Do not claim a percentage of migration-time improvement without benchmark evidence.
+
+Expected output
+
+Provide:
+
+1. Executive summary.
+2. In-scope recipe distribution.
+3. Prepare processor frequency table.
+4. Top 10 and top 20 processor coverage.
+5. Recurring configuration patterns.
+6. GREL function and operator frequency.
+7. Python transformation pattern frequency.
+8. Simple conversion candidates.
+9. High-risk semantic patterns.
+10. Prioritized optimization opportunities.
+11. Missing information and analysis limitations.
+12. Recommended inputs for the subsequent cross-repository knowledge gap assessment.
+
+Include exact source paths and JSON field references for reproducibility.
+
+Clearly identify whether counts represent occurrences, recipes or distinct projects.
+
+Strict constraints
+
+* Read-only analysis.
+* Do not create or modify files.
+* Reuse the existing structured inventory and per-project JSON.
+* Do not regenerate dashboards.
+* Do not perform bulk ZIP re-extraction.
+* Do not call the Dataiku API.
+* Do not execute extracted recipe source code.
+* Do not load the entire inventory into the AI context.
+* Use targeted programmatic aggregation and static analysis.
+* Do not perform AI-based analysis of each individual project.
+* Do not create new agents, skills, scripts or repositories.
+* Do not perform recipe conversion.
+* Do not establish unverified conversion rules.
+* Do not access or modify the Migration Agent repository.
+* Do not expose credentials or sensitive business data.
+* Avoid excessive reasoning and repeated file reads.
+* Keep the report concise, structured and evidence-based.
+
+Complete Step 2, present the findings and stop.
+
+Wait for my explicit approval before proceeding to Step 3.
