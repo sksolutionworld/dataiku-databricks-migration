@@ -1468,3 +1468,37 @@ Do not:
 * Commit or push changes.
 
 Present the benchmark execution plan and wait for my explicit approval.
+..........
+
+Step 7 — Benchmark Scope Clarification and Final Readiness
+
+The current migration workflow is designed for Databricks code creation, not Databricks Asset Bundle creation.
+
+The absence of databricks.yml is intentional and must not be treated as a blocker.
+
+Target project: MD_CHINA_GAS_DEMAND_POWER_C1_SI
+
+Repository: Dataiku-to-Databricks Migration Agent
+
+Branch: fine-tune
+
+Proceed with final benchmark readiness confirmation under the following constraints:
+
+1. Preserve the existing code generation workflow, including zone-wise notebooks, transformations.py, supporting libraries, dependency DAG, job JSON and validation code.
+2. Do not introduce bundle creation or pipeline integration.
+3. Preserve all 13 modified Phase A/B files and existing generated project artifacts.
+4. Use a dedicated isolated benchmark workspace with the existing agents, skills, prompts, instructions and framework components.
+5. Confirm that the isolated workspace supports actual custom agent and skill discovery.
+6. Reuse the selected project’s existing export and Recipe Details evidence. Confirm comparability with the previous baseline.
+7. Retain the previous model, reasoning effort and context configuration wherever available. Report any differences.
+8. Exclude the second project entirely.
+9. Preserve all existing approval gates.
+10. Keep Phase C and Phase D unimplemented.
+
+The benchmark objective is to measure whether the Phase A and Phase B enhancements improve code generation quality, agent behavior and migration efficiency compared with the previous 195-minute baseline.
+
+Provide a concise GO / NO-GO readiness report.
+
+Do not start migration, modify framework files, execute generated business code, run Spark, deploy, create bundles, commit or push.
+
+Wait for explicit approval.
