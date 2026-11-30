@@ -444,3 +444,350 @@ Strict constraints
 Complete Step 2, present the findings and stop.
 
 Wait for my explicit approval before proceeding to Step 3.
+
+.....
+
+Step 3 — Cross-Repository Migration Agent Knowledge Gap Assessment
+
+Step 1 and Step 2 have been reviewed.
+
+Proceed with Step 3 only.
+
+Repository locations
+
+ZIP Analyzer repository:
+Use the current dataiku-zip-analyzer repository.
+
+Existing Dataiku-to-Databricks Migration Agent repository:
+
+<INSERT_FULL_LOCAL_MIGRATION_AGENT_REPOSITORY_PATH>
+
+Both repositories must be treated as read-only.
+
+If the Migration Agent repository is inaccessible, stop and report the access limitation.
+
+Objective
+
+Compare the existing portfolio-level recipe and processor analysis against the actual implementation of our existing Migration Agent.
+
+Identify the smallest set of improvements required to reduce repeated AI reasoning, improve reusable conversion knowledge and preserve conversion correctness.
+
+Do not redesign the existing architecture.
+
+Confirmed portfolio baseline
+
+* 227 approved migration projects.
+* 222 projects containing recipes.
+* 6,670 recipes.
+* 5,428 visual recipes.
+* 905 code recipes.
+* 2,789 Prepare recipes.
+* 10,209 Prepare steps.
+* 9,690 enabled steps.
+* 519 disabled steps.
+* 45 Prepare processor identifiers.
+* Top 3 processors cover 63.08% of enabled steps.
+* Top 10 processors cover 87.98%.
+* Top 20 processors cover 97.27%.
+
+Reuse the detailed Step 2 findings from this chat session.
+
+Do not repeat the portfolio analysis unnecessarily.
+
+1. Existing Migration Agent architecture
+
+Inspect the actual repository structure and identify:
+
+* Custom agent definitions.
+* Prompt files.
+* Existing skills and SKILL.md files.
+* Repository and agent instructions.
+* Python migration framework.
+* Recipe converters.
+* Prepare processor converters or registries.
+* GREL conversion capabilities.
+* Existing helper functions.
+* Notebook and bundle templates.
+* Validation and quality checks.
+* Existing unit and regression tests.
+* Orchestration and subagent invocation mechanisms.
+
+Identify how these components are actually connected during migration execution.
+
+Distinguish components that exist in the repository from components that are actively invoked by the migration workflow.
+
+2. Prepare processor coverage assessment
+
+Compare all 45 observed Prepare processor identifiers against the existing Migration Agent implementation.
+
+Prioritize:
+
+1. CreateColumnWithGREL — 2,953 enabled occurrences.
+2. ColumnsSelector — 1,921.
+3. ColumnRenamer — 1,238.
+4. FilterOnValue — 782.
+5. ColumnReorder — 342.
+6. DateComponentsExtractor — 323.
+7. RemoveRowsOnEmpty — 264.
+8. DateParser — 253.
+9. VisualIfRule — 227.
+10. FindReplace — 222.
+
+Then assess the remaining processor types using the Step 2 results.
+
+For each processor, identify:
+
+* Existing skill coverage.
+* Existing conversion implementation.
+* Whether the implementation is actively invoked.
+* Supported configuration variants.
+* Missing configuration variants.
+* Existing semantic rules.
+* Existing test coverage.
+* Known limitations.
+* Exact file paths, functions and relevant line numbers.
+
+Classify implementation coverage as:
+
+* Deterministic implementation available and integrated.
+* Deterministic implementation available but not integrated.
+* Skill-guided AI conversion.
+* Partial support.
+* Missing support.
+* Unable to establish.
+
+Separately classify semantic verification status as:
+
+* Verified with identifiable evidence.
+* Documented but not runtime verified.
+* Assumed or inferred.
+* Missing evidence.
+
+Do not classify a processor as fully supported merely because its name appears in a skill, registry or source file.
+
+3. Recipe converter coverage
+
+Assess existing support for:
+
+* Prepare / shaker.
+* Join.
+* Python.
+* Grouping.
+* Stack / vstack.
+* Sampling and Filter.
+* Window.
+* Distinct.
+* Sync.
+* Pivot.
+* Split.
+* Sort.
+* SQL.
+* Remaining observed recipe types.
+
+Compare existing implementation and instructions against the actual configuration variants observed in Step 2.
+
+Identify unsupported variants, incomplete instructions and unnecessary repeated reasoning.
+
+4. GREL knowledge gap assessment
+
+Compare observed GREL functions, operators and expression patterns against existing skills, converters, helper functions and tests.
+
+Prioritize:
+
+* val
+* if
+* concat
+* now
+* isBlank
+* isNull
+* datePart
+* contains
+* asDate
+* toNumber
+* toString
+* coalesce
+* Nested conditional expressions.
+* Arithmetic operators.
+* Comparison operators.
+* Null and empty-string operands.
+* Datatype conversions.
+* Date and timezone behavior.
+
+Identify whether GREL expressions are converted through deterministic logic, reusable helpers or repeated AI reasoning.
+
+Identify missing or incomplete semantic guidance.
+
+Do not implement or approve new GREL translation rules.
+
+5. Python conversion knowledge gaps
+
+Compare existing Python conversion instructions against the recurring static patterns identified in Step 2.
+
+Assess:
+
+* Dataiku dataset reads and writes.
+* get_dataframe.
+* write_with_schema.
+* Pandas groupby and aggregation.
+* Pandas merge and join.
+* Datatype conversions.
+* Null, NaN and NaT handling.
+* Datetime and timezone operations.
+* Multiple inputs and outputs.
+* Dynamic dataset references.
+* External integrations.
+* Custom libraries.
+
+Determine which existing instructions and helper functions can be reused and which require improvement or semantic verification.
+
+Do not execute source recipes.
+
+6. High-risk semantic gaps
+
+Assess existing instructions, implementations and tests for:
+
+* Null versus empty-string behavior.
+* NaN and NaT.
+* Spark ANSI casting and invalid-value handling.
+* DISCARD_ROW and other error-handling settings.
+* Fold and Unfold behavior.
+* DateComponentsExtractor timezone_id.
+* Date parsing and formatting.
+* GREL arithmetic and comparison behavior.
+* Join virtualInputs and input indexing.
+* Join rightLimit configuration.
+* Sampling and filtering.
+* Disabled processors and disabled groups.
+* Schema preservation.
+* Multiple-output recipes.
+* Column names containing spaces and special characters.
+
+Distinguish missing instructions from missing implementations and missing verification evidence.
+
+7. Simplified conversion opportunities
+
+Review existing support for the 1,116 structural simplification candidates identified in Step 2.
+
+Determine whether the existing framework already provides reusable conversion paths for:
+
+* Zero-step Prepare.
+* All-disabled Prepare.
+* Single-step Prepare.
+* Simple Distinct.
+* Simple Stack.
+* Single-input/output Sync.
+
+Identify whether these candidates currently require unnecessary AI reasoning.
+
+Do not classify any candidate as a verified no-op or safe deterministic conversion without evidence.
+
+8. Agent orchestration and context efficiency
+
+Inspect the existing migration workflow and identify:
+
+* How the migration prompt selects the intended custom agent.
+* How the custom agent invokes existing skills and subagents.
+* Whether required instructions are actually loaded.
+* Whether existing deterministic converters are used before AI-based conversion.
+* Whether the same instructions are repeatedly included in subagent prompts.
+* Whether large generated transformation files are repeatedly read.
+* Whether zone-specific context can be isolated using existing components.
+* Whether retry handling repeats oversized prompts.
+* Whether existing model and effort policies introduce unnecessary reasoning.
+* Whether approval gates and mandatory reports are correctly enforced.
+
+Distinguish repository configuration findings from runtime behavior that requires session evidence.
+
+Do not change model policies or orchestration.
+
+9. Prioritized gap matrix
+
+Provide a consolidated matrix containing:
+
+* Recipe or processor identifier.
+* Portfolio occurrence count.
+* Affected project count.
+* Existing skill path.
+* Existing implementation path and function.
+* Integration status.
+* Semantic verification status.
+* Test coverage evidence.
+* Identified gap.
+* Proposed minimal improvement.
+* Priority.
+* Risk.
+* Verification required.
+
+Prioritize by portfolio frequency, correctness risk and potential reduction in repeated reasoning.
+
+Do not claim migration-time savings without benchmark evidence.
+
+10. Recommended minimal change plan
+
+Categorize recommendations into:
+
+A. Existing functionality that should remain unchanged.
+
+B. Existing functionality that needs to be connected to the active workflow.
+
+C. Existing skills requiring additional semantic guidance.
+
+D. Existing converters or helpers requiring targeted improvements.
+
+E. Existing tests requiring additional coverage.
+
+F. Agent orchestration or context issues requiring correction.
+
+G. Items requiring Dataiku documentation or runtime verification before implementation.
+
+For each recommendation, provide exact affected file paths and explain why the change is necessary.
+
+Prefer modifying existing components over introducing new components.
+
+Expected output
+
+Provide:
+
+1. Executive summary.
+2. Existing architecture and active execution flow.
+3. Processor coverage matrix for all 45 identifiers.
+4. Top 10 processor gap assessment.
+5. Recipe converter coverage matrix.
+6. GREL knowledge gaps.
+7. Python conversion knowledge gaps.
+8. High-risk semantic gaps.
+9. Simplified conversion opportunities.
+10. Agent orchestration and context findings.
+11. Prioritized minimal change plan.
+12. Verification requirements and assessment limitations.
+
+Where practical, calculate occurrence-weighted coverage using the 9,690 enabled Prepare steps.
+
+Report implementation coverage, integration coverage and verified semantic coverage separately.
+
+Do not count partially supported processors as fully covered.
+
+Strict constraints
+
+* Read-only assessment of both repositories.
+* Do not modify or create any files.
+* Do not create new agents, skills, scripts or repositories.
+* Do not duplicate existing functionality.
+* Do not redesign the migration architecture.
+* Do not regenerate dashboards.
+* Do not repeat bulk inventory extraction.
+* Do not load the entire inventory.json into the AI context.
+* Do not perform recipe conversion.
+* Do not execute Dataiku recipes.
+* Do not call external APIs.
+* Do not deploy or execute Databricks jobs.
+* Do not commit or push changes.
+* Do not expose credentials or sensitive business data.
+* Avoid unnecessary reasoning and repeated file reads.
+* Use actual repository evidence rather than assumptions.
+* Preserve existing working functionality.
+* Keep recommendations targeted and minimal.
+
+Complete Step 3, present the findings and stop.
+
+Wait for my explicit approval before implementing any changes
