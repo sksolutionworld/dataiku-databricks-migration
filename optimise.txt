@@ -791,3 +791,244 @@ Strict constraints
 Complete Step 3, present the findings and stop.
 
 Wait for my explicit approval before implementing any changes
+
+.....................
+
+Step 4 — Semantic Verification and Reusable Conversion Knowledge Assessment
+
+Step 1, Step 2 and Step 3 have been reviewed.
+
+Proceed with Step 4 only.
+
+Reuse all existing portfolio analysis and Migration Agent repository findings from this session.
+
+Objective
+
+Establish evidence-backed Dataiku-to-Databricks conversion semantics for the highest-frequency and highest-risk recipe and processor configurations.
+
+The objective is to improve our existing Migration Agent skills and identify safe deterministic conversion opportunities without redesigning the architecture.
+
+1. Preserve existing architecture
+
+Retain:
+
+* Existing Migration Agent.
+* Existing Zone Converter Agent.
+* Existing skills.
+* Existing Python migration framework.
+* Existing zone-based notebook generation.
+* Existing dependency DAG.
+* Existing Databricks bundle structure.
+* Existing approval and review gates.
+
+Do not introduce new agents or redesign the workflow.
+
+2. Prioritized processor verification
+
+Start with:
+
+* ColumnsSelector.
+* ColumnRenamer.
+* CreateColumnWithGREL.
+* FilterOnValue.
+* ColumnReorder.
+* DateComponentsExtractor.
+* RemoveRowsOnEmpty.
+* DateParser.
+* VisualIfRule.
+* FindReplace.
+
+Use the actual observed configuration variants from the ZIP Analyzer inventory.
+
+For each processor, establish:
+
+* Observed configuration fields and values.
+* Configuration variants present in the approved migration portfolio.
+* Dataiku transformation behavior.
+* Input and output schema behavior.
+* Null and empty-string handling.
+* Invalid-value handling.
+* Column ordering.
+* Disabled processor and group behavior.
+* Relevant execution-engine differences.
+* Potential equivalent PySpark operations.
+* Unsupported or ambiguous variants.
+* Required verification tests.
+
+Do not assume that similarly named Dataiku and PySpark operations are equivalent.
+
+3. Evidence requirements
+
+Use available evidence in the following categories:
+
+A. Actual source recipe configuration.
+
+B. Official Dataiku documentation applicable to the source DSS version.
+
+C. Official Databricks, Spark or pandas documentation applicable to the target runtime.
+
+D. Existing verified migration results or runtime comparison evidence, if available.
+
+For each proposed semantic rule, classify its evidence status:
+
+* Runtime verified.
+* Documentation supported but runtime verification pending.
+* Observed configuration only.
+* Unverified hypothesis.
+* Insufficient evidence.
+
+Provide documentation references where available.
+
+If official documentation is inaccessible, report the limitation. Do not invent documentation references.
+
+Do not classify static analysis or generated code inspection as runtime equivalence.
+
+4. GREL semantic assessment
+
+Prioritize observed functions and operators:
+
+* val
+* if
+* concat
+* now
+* isBlank
+* isNull
+* datePart
+* contains
+* asDate
+* toNumber
+* toString
+* coalesce
+* Nested conditional expressions.
+* Arithmetic and comparison operators.
+
+Assess:
+
+* Null operands.
+* Empty strings.
+* Numeric and string coercion.
+* Invalid casts.
+* Conditional evaluation.
+* Date parsing.
+* Timezones.
+* Error-handling settings.
+* Forced casts.
+
+Identify the smallest reusable set of verified semantic rules that could improve the existing Prepare skill.
+
+Do not design or implement a complete GREL parser at this stage.
+
+5. Join and Python semantics
+
+Assess observed configurations for:
+
+* Join virtualInputs and input indexing.
+* Join rightLimit and enabled state.
+* Join types and duplicate matches.
+* Pandas groupby and null keys.
+* Pandas merge and join behavior.
+* NaN and NaT.
+* Datatype conversions.
+* Datetime and timezone handling.
+* Multiple outputs.
+* Dynamic dataset references.
+* Dataiku dataset read and write behavior.
+
+Identify targeted improvements to the existing Join and Python skills.
+
+6. Deterministic pilot candidates
+
+Evaluate ColumnsSelector and ColumnRenamer as the initial pilot candidates.
+
+Identify:
+
+* Exact observed configuration variants.
+* Variants that could potentially use deterministic conversion.
+* Variants requiring AI conversion or manual review.
+* Required semantic verification.
+* Existing framework components that could be reused.
+* Existing tests that could be extended.
+* Required changes to preserve disabled-step handling.
+
+Calculate potential occurrence-weighted coverage for supported variants only.
+
+Do not count an entire processor type as supported if only some variants can be handled.
+
+7. Simplification candidates
+
+Review the previously identified 1,116 candidates.
+
+Determine the verification requirements for:
+
+* Zero-step Prepare.
+* All-disabled Prepare.
+* Single-step Prepare.
+* Simple Distinct.
+* Simple Stack.
+* Single-input/output Sync.
+
+Preserve output schema, dataset materialization, write behavior and dependency requirements.
+
+Do not assume that zero transformation steps mean the recipe can be removed.
+
+8. Runtime verification plan
+
+Propose a small, representative set of synthetic test fixtures covering:
+
+* Null values.
+* Empty strings.
+* Whitespace.
+* Invalid numeric values.
+* NaN and NaT.
+* Date and timezone boundaries.
+* Duplicate rows.
+* Special-character column names.
+* Column ordering.
+* Rename collisions.
+* Disabled steps and groups.
+* Missing columns.
+* Multiple outputs.
+
+For each fixture, describe the expected comparison between Dataiku and Databricks.
+
+Do not execute these tests during Step 4.
+
+9. Expected output
+
+Provide:
+
+1. Executive summary.
+2. Evidence-backed processor semantic matrix.
+3. Observed configuration variants.
+4. GREL semantic verification matrix.
+5. Join and Python semantic findings.
+6. Deterministic pilot feasibility assessment.
+7. Simplification verification requirements.
+8. Proposed synthetic runtime test fixtures.
+9. Existing skills and framework files requiring targeted improvements.
+10. Remaining uncertainties and blockers.
+11. Minimal implementation sequence for subsequent approval.
+
+Separate verified findings from proposed rules.
+
+Strict constraints
+
+* Read-only assessment.
+* Do not create or modify files.
+* Do not implement converters.
+* Do not modify skills.
+* Do not change agent definitions.
+* Do not change model settings.
+* Do not create new agents or repositories.
+* Do not repeat the bulk inventory analysis.
+* Do not load the complete inventory into AI context.
+* Do not execute business recipes.
+* Do not deploy or execute Databricks jobs.
+* Do not commit or push changes.
+* Do not expose credentials or business-sensitive data.
+* Preserve existing working functionality.
+* Avoid unnecessary reasoning and repeated file reads.
+
+Complete Step 4 and stop.
+
+Wait for my explicit approval before implementation or runtime testing.
