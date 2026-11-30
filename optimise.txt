@@ -1502,3 +1502,31 @@ Provide a concise GO / NO-GO readiness report.
 Do not start migration, modify framework files, execute generated business code, run Spark, deploy, create bundles, commit or push.
 
 Wait for explicit approval.
+
+........
+
+Step 8 — Benchmark Workspace Preparation
+
+I approve the isolated benchmark workspace preparation only.
+
+Target project: MD_CHINA_GAS_DEMAND_POWER_C1_SI
+
+Repository: Dataiku-to-Databricks Migration Agent
+
+Source branch: fine-tune
+
+Proceed with the following:
+
+1. Create the isolated benchmark workspace with the current Phase A/B changes, existing agents, skills, prompts, instructions, framework and required templates.
+2. Preserve all 13 modified files in the original repository. Do not modify or overwrite either existing generated business project.
+3. Copy only the selected project’s required export and Recipe Details evidence. Exclude the second project, credentials and existing generated outputs.
+4. Verify that the isolated workspace supports discovery of the existing custom migration agent, zone agents and skills. Distinguish configured discovery from actual invocation evidence.
+5. Compare available source configurations against the previous session evidence. Generate current source fingerprints. If historical fingerprints are unavailable, document this limitation without inventing evidence.
+6. Confirm availability of the previous model configuration: Claude Opus 5.5, maximum reasoning and long context. Do not change model settings automatically.
+7. Preserve the existing code creation workflow, zone-wise notebooks, transformations.py, supporting libraries, dependency DAG, job JSON and validation code. No Databricks bundle creation is required.
+8. Preserve all existing approval gates. Keep Phase C and Phase D unimplemented.
+9. Report the isolated workspace path, copied components, discovery status, source comparability, model availability and remaining blockers.
+
+Do not start the actual migration, execute generated code, launch Spark, deploy, transfer files to the pipeline repository, commit or push.
+
+Stop after workspace preparation and provide a final readiness report for approval.
