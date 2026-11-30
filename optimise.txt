@@ -1259,3 +1259,212 @@ Provide:
 Implement Phase A and Phase B, complete the permitted tests, and stop.
 
 Wait for explicit approval before proceeding further.
+
+...
+
+Step 7 — Controlled Migration Benchmark Preparation
+
+1. Background
+
+Phase A and Phase B have been implemented on the local fine-tune branch of the existing Dataiku-to-Databricks Migration Agent repository.
+
+Implementation results:
+
+* 13 modified files.
+* 100 tests passed.
+* Ruff and git diff checks passed.
+* Capability reporting corrected.
+* Disabled processor handling improved.
+* Schema and validation checks enhanced.
+* Existing Prepare, Join and Python skills enhanced.
+* Existing generated business projects remain unchanged.
+* No commit or push performed.
+* Phase C and Phase D remain unimplemented.
+
+The objective is to evaluate whether these improvements increase migration accuracy, reduce unnecessary AI reasoning and improve conversion efficiency without changing the existing architecture.
+
+2. Target project
+
+* Dataiku project key: <EXACT_PROJECT_KEY>
+* Git branch: fine-tune
+* Baseline: Previous migration session with a total duration of 195 minutes.
+
+There are two existing migrated projects in the repository.
+
+Use only the explicitly specified project for this benchmark.
+
+Do not select, migrate, overwrite or modify the other project.
+
+If the specified project cannot be matched with the previous migration-session evidence, stop and request clarification.
+
+3. Previous migration baseline
+
+Reuse the available previous migration-session evidence:
+
+Metric	Baseline
+Total migration duration	195 minutes
+Zone conversion	135 minutes
+Parent agent orchestration	39 minutes
+Terminal activities	21 minutes
+Failed conversion attempts	33 minutes
+
+Failed conversion attempts are already included in the zone conversion duration.
+
+Review the available previous session evidence for:
+
+* Actual parent agent invocation.
+* Zone Converter Agent invocation.
+* Recipe-specific skill loading.
+* Repeated file reads.
+* Large context consumption.
+* Context-limit failures.
+* Model availability failures.
+* Unnecessary retries.
+* Unplanned local Spark execution.
+* Token consumption and tool calls.
+
+Do not invent unavailable baseline measurements.
+
+4. Benchmark objectives
+
+A. Agent and skill invocation
+
+Verify that:
+
+* The migration prompt invokes the intended Dataiku Databricks Migration Agent rather than a generic agent.
+* The parent agent follows its existing instructions.
+* The Zone Converter Agent is invoked correctly.
+* Appropriate recipe-specific skills are loaded.
+* Enhanced Prepare, Join and Python skills are used where applicable.
+* Existing approval gates are respected.
+
+Distinguish configured agent routing from actual invocation evidence.
+
+B. Migration correctness
+
+Verify that the generated migration preserves:
+
+* Recipe execution order.
+* Zone boundaries.
+* Dependency DAG.
+* Enabled and disabled processors.
+* Disabled processor groups.
+* Source transformation logic.
+* Input and output dataset mappings.
+* Column names, types and order.
+* Null, empty-value and casting behavior.
+* Join configuration and input mapping.
+* Python and pandas semantics.
+* Existing table naming conventions.
+* Scenario and job configuration.
+
+Unverified or ambiguous transformation behavior must remain explicitly marked for review.
+
+Do not claim runtime equivalence based solely on generated code or static checks.
+
+C. Performance measurement
+
+Prepare to capture:
+
+* Total migration duration.
+* Parent agent execution time.
+* Individual zone conversion duration.
+* Number of agent invocations.
+* Number of tool calls.
+* Input, output and reasoning tokens, where available.
+* Prompt and context sizes.
+* Repeated file reads and file sizes.
+* Retry counts and reasons.
+* Context-limit failures.
+* Model availability failures.
+* Terminal execution duration.
+* Local Spark execution attempts.
+
+Record unavailable metrics as NOT_AVAILABLE rather than estimating them.
+
+D. Generated artifact quality
+
+Verify:
+
+* Existing zone-based notebook structure.
+* Shared transformation library structure.
+* Notebook naming conventions.
+* Databricks bundle structure.
+* Job task dependencies.
+* Existing environment configurations.
+* Syntax, linting and formatting.
+* Validation template enhancements.
+* Compatibility with the existing Databricks Pipeline repository.
+
+Do not change the established bundle or pipeline integration contract.
+
+5. Benchmark controls
+
+* Use the same Dataiku project as the previous baseline.
+* Reuse equivalent project export ZIP and Recipe Details API evidence.
+* Identify any source configuration differences before execution.
+* Use the same model and reasoning configuration as the baseline wherever available.
+* Record any unavoidable model or execution-condition differences.
+* Use a separate benchmark output location.
+* Protect all previously generated migration artifacts.
+* Preserve existing environment settings.
+* Do not introduce additional agents, skills, frameworks or repositories.
+* Do not implement Phase C or Phase D.
+* Do not perform speculative performance optimization.
+* Do not execute source business Python recipes.
+* Do not start local Spark without separate approval.
+* Do not deploy bundles or execute Databricks jobs.
+* Do not transfer generated bundles to the pipeline repository.
+* Do not expose credentials or sensitive configuration values.
+
+6. Before-and-after comparison
+
+Prepare a comparison report using the following structure:
+
+Metric	Previous baseline	Fine-tuned agent	Difference	Evidence
+Total migration duration	195 min	Pending	Pending	Session trace
+Zone conversion	135 min	Pending	Pending	Session trace
+Parent orchestration	39 min	Pending	Pending	Session trace
+Terminal activities	21 min	Pending	Pending	Session trace
+Failed attempts	33 min	Pending	Pending	Session trace
+Agent invocation	Available evidence	Pending	Pending	Invocation trace
+Skill loading	Available evidence	Pending	Pending	Invocation trace
+Token consumption	Available evidence	Pending	Pending	Session metrics
+Repeated file reads	Available evidence	Pending	Pending	Tool trace
+Generated code quality	Available evidence	Pending	Pending	Static checks
+Runtime equivalence	Unverified	Unverified	Pending	Separate runtime validation
+
+Clearly distinguish measured improvements from expected improvements.
+
+7. Required output for this step
+
+Before starting the benchmark, provide:
+
+1. Confirmation of the selected project key.
+2. Confirmation of the current repository and Git branch.
+3. Current working-tree status.
+4. Availability of previous migration-session evidence.
+5. Source evidence required for the benchmark.
+6. Proposed benchmark output directory.
+7. Proposed execution procedure.
+8. Required permissions and approvals.
+9. Measurement methodology.
+10. Risks, limitations and acceptance criteria.
+
+Reuse existing scripts, agents, skills and framework components wherever possible.
+
+8. Approval gate
+
+This step is preparation and read-only assessment only.
+
+Do not:
+
+* Start the migration.
+* Modify any repository files.
+* Overwrite existing generated projects.
+* Implement Phase C or Phase D.
+* Run local Spark or remote runtime tests.
+* Deploy or execute Databricks jobs.
+* Commit or push changes.
+
+Present the benchmark execution plan and wait for my explicit approval.
