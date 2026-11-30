@@ -1584,3 +1584,40 @@ Requirements:
 Start with offline Step 1 analysis and present the Step 2 project assessment before proceeding to code generation.
 
 Stop at that checkpoint and wait for my approval.
+
+.......
+
+Approved. Proceed with Steps 3–7 in the isolated benchmark workspace.
+
+1. Create the project skeleton using the existing workflow and skills.
+2. Invoke the existing Dataiku Zone Converter subagent for all 8 in-scope zones, sequentially, following the identified dependency order.
+3. Keep UAT and PROD catalog and schema values as placeholders.
+4. Keep the three shared dataset table locations and the missing PriceLadder catalog unset. Report them as REQUIRES_REVIEW.
+5. Keep the SharePoint registry entry disabled and do not invent missing configuration.
+6. Assess all six Python recipes before conversion and preserve the original Dataiku transformation semantics.
+7. Generate the job JSON, documentation and recipe traceability using the existing workflow.
+8. Perform only static quality checks and non-executing unit tests. Verify that the tests do not execute business transformation code before running them.
+
+Maintain the existing Claude Opus 5.5, Max reasoning and 872K context configuration.
+
+Capture the following benchmark metrics:
+
+* Total elapsed time and duration per workflow step.
+* Individual Zone Converter invocation and duration.
+* Actual model, reasoning effort and context configuration for each subagent, where available.
+* Input, output, cached and reasoning tokens, where available.
+* Tool calls, repeated file reads, errors and retries.
+* Recipe conversion status and unresolved assumptions.
+* Static quality check results.
+
+Do not modify existing agents, skills, instructions, prompts, templates or framework scripts.
+
+Do not create Databricks bundles, execute Spark or business transformation code, contact Dataiku or Databricks, deploy, transfer, commit or push anything.
+
+Do not implement Phase C or Phase D.
+
+Keep all generated files within the isolated benchmark workspace.
+
+Report unavailable evidence explicitly. Do not claim historical source parity or logic equivalence without verification.
+
+Stop after Step 7 and present the complete benchmark report for my review.
