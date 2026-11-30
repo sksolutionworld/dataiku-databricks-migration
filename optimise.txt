@@ -1032,3 +1032,125 @@ Strict constraints
 Complete Step 4 and stop.
 
 Wait for my explicit approval before implementation or runtime testing.
+
+.........
+
+Step 5 — Final Minimal Implementation Plan
+
+Steps 1 through 4 have been reviewed.
+
+We have completed sufficient portfolio analysis and semantic assessment. Do not repeat the previous investigations.
+
+Our objective is to improve the existing Migration Agent’s conversion accuracy, execution speed, context utilization and reusable conversion knowledge while preserving its current working architecture.
+
+Use the existing findings from both the ZIP Analyzer and Migration Agent repositories.
+
+Phase A — Correctness and orchestration
+
+Prepare targeted changes for:
+
+* Verifying actual Migration Agent and Zone Converter Agent invocation.
+* Correcting inaccurate deterministic capability reporting.
+* Preserving disabled processor and disabled-group handling.
+* Preventing incomplete required validation checks from being reported as successful.
+* Improving schema validation for column names, types and order.
+
+Phase B — Existing skill enhancement
+
+Identify minimal changes to the existing Prepare, Join and Python skills using Step 4 evidence.
+
+Prioritize:
+
+* GREL null, blank, error and coercion semantics.
+* GREL versus Spark coalesce behavior.
+* Date parsing and timezone handling.
+* Join virtualInputs and rightLimit.
+* Pandas groupby, merge, NaN and NaT.
+* Column selection, renaming and ordering.
+* Disabled processor behavior.
+
+Clearly distinguish documentation-supported guidance from runtime-verified conversion rules.
+
+Do not introduce new skills unless an existing skill cannot reasonably accommodate the required knowledge.
+
+Keep skill content compact and avoid duplicating instructions.
+
+Phase C — Deterministic conversion pilot
+
+Prepare a minimal implementation plan for ColumnsSelector and ColumnRenamer only.
+
+Reuse existing normalization, contracts, registry, converter and renderer components wherever appropriate.
+
+Include:
+
+* Supported configuration variants.
+* Intermediate-schema requirements.
+* Unsupported-variant fallback.
+* Disabled-step handling.
+* Processor execution order.
+* Special-character column names.
+* Rename collisions.
+* Synthetic runtime-equivalence fixtures.
+* Regression tests.
+* Integration with the existing zone conversion workflow.
+
+The 3,101 structurally screened occurrences are candidates, not verified supported coverage.
+
+Do not activate deterministic conversion until the relevant variants have passed runtime-equivalence tests.
+
+Phase D — Performance optimization
+
+Reuse the previously collected migration-session evidence if available.
+
+Identify minimal improvements for:
+
+* Repeated reads of generated transformation files.
+* Oversized zone prompts.
+* Repeated recipe configuration interpretation.
+* Context-limit failures.
+* Unnecessary retries.
+* Unplanned local Spark execution.
+* Excessive reasoning for simple transformations.
+
+Preserve zone isolation, dependency ordering and existing approval gates.
+
+Do not change model configuration without separate approval.
+
+Expected output
+
+Provide a consolidated implementation plan containing:
+
+1. Phase and implementation sequence.
+2. Exact existing file paths requiring modification.
+3. Specific changes proposed for each file.
+4. Reason for each change.
+5. Existing functionality that must be preserved.
+6. Dependencies and prerequisites.
+7. Required tests and acceptance criteria.
+8. Expected accuracy or performance benefits.
+9. Risks and rollback approach.
+10. Estimated implementation effort.
+11. Required runtime version information.
+12. Recommended first implementation batch.
+
+Separate mandatory correctness fixes from optional performance improvements.
+
+Keep the implementation plan small, practical and suitable for the existing migration deadline.
+
+Strict constraints
+
+* Planning only.
+* No additional portfolio analysis.
+* No file modifications.
+* No new agents or repositories.
+* No major architectural redesign.
+* No changes to Databricks bundle structure.
+* No automatic deployment or execution.
+* No business recipe execution.
+* No commits or pushes.
+* No unverified semantic assumptions.
+* Preserve all existing working functionality.
+
+Complete Step 5 and stop.
+
+Wait for explicit approval before implementing the first batch of changes.
