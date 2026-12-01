@@ -1714,3 +1714,56 @@ Stop after the Step 2 assessment and wait for my explicit approval. After approv
 Do not generate Databricks code yet, execute business transformation code, contact Dataiku or Databricks, create bundles, deploy, transfer, commit or push anything.
 
 Do not modify the baseline workspace or original migration repository.
+
+.........
+
+Help me plan a temporary deployment of my existing Dataiku-to-Databricks migration dashboard. Inspect the workspace first and give me a repo-specific implementation plan for review. Do not modify files or deploy Azure resources during this planning step.
+
+Goal
+- Host the existing generated status.html dashboard on the same private Linux test VM that runs Dataiku.
+- Publish it at https://migration-status.dataikupocdev.shell.com.
+- Allow colleagues on approved corporate egress IPs to browse and edit from their laptops without SSH or direct VM access.
+- Save edits to SQL so everyone sees the same project status after refreshing.
+
+Existing Azure setup
+- Application Gateway: poc-dev-common-app-gw
+- Public frontend IP: 13.74.157.115
+- Private frontend IP: 10.225.1.100
+- Public DNS zone: dataikupocdev.shell.com
+- Private DNS zone: poc-dev.internal
+- Existing Dataiku backend: HTTP port 10000
+- Existing backend pool: poc-dev-experiment-design-be-pool
+- Gateway subnet NSG: poc-dev-common-app-gw-nsg
+- SQL Server is available. Inspect the repo for the database type, private endpoint or private hostname, and authentication method.
+- An MCP server previously ran on the same VM. Search the current files and relevant Git history for its Terraform, Ansible, Nginx, listener, routing, and DNS configuration. Use it as a reference if found.
+
+Plan the following:
+
+1. VM and Nginx
+   - Serve the existing dashboard and assets from a dedicated Nginx server block on a free port, proposed TCP 8081.
+   - Serve /api/ through the same hostname and proxy it to a small Python API running as a systemd service bound to localhost.
+   - Add a minimal /healthz endpoint for the gateway probe. Inspect how Nginx is managed on this VM and identify the exact files or roles to update.
+
+2. Application Gateway, DNS, and NSGs
+   - Add an A record named migration-status in dataikupocdev.shell.com pointing to 13.74.157.115.
+   - Add a public multi-site HTTPS listener on 443 for the dashboard hostname. Verify that the existing certificate covers it or identify the certificate required.
+   - Add a dashboard routing rule, separate backend settings for 8081, and a custom /healthz probe. Reuse the existing pool only after confirming its target is the correct VM. Preserve Dataiku routing.
+   - Verify the existing public 443 allowlist and effective NSG rules. Limit VM port 8081 to the gateway subnet. Keep the API and SQL on private connections.
+   - Inspect how private DNS is currently used. For Azure SQL with a private endpoint, verify that the VM resolves the SQL server FQDN to its private IP using the existing private DNS setup. Keep the dashboard URL on public DNS.
+
+3. SQL and shared edits
+   - Inspect the dashboard generator and identify where it loads project data and saves browser-local edits.
+   - Keep the existing dashboard layout, search, filters, and CSV export. Replace browser-local saving for shared fields with API calls.
+   - Use the approved Excel or existing dashboard source to seed the initial values once. Store only editable fields in a dedicated SQL table keyed by the stable project key. Include updated_by, updated_at, and rowversion for concurrent edits.
+   - Plan GET /api/project-status and PATCH /api/project-status/{project_key}. Use parameterized queries, validate inputs, and prevent stale updates from silently overwriting newer ones.
+   - If this is Azure SQL Database, prefer the VM's managed identity where supported. Otherwise, use a dedicated database identity with credentials from the approved secret store. Scope database permissions to the dashboard table.
+
+4. Access and verification
+   - Plan Microsoft Entra sign-in for the dashboard and API. Enforce Viewer and Editor roles on the server. The IP allowlist controls network access.
+   - Include tests for DNS, TLS, gateway backend health, approved and blocked networks, Viewer and Editor access, shared saves, concurrent edits, and the existing Dataiku URL.
+   - Include a short rollback plan for the new DNS record, gateway configuration, and VM service. Preserve SQL data during rollback.
+
+Return:
+- The exact files and existing modules you found, including any useful MCP configuration.
+- The proposed files and Azure resources to add or update, in deployment order.
+- The values you could verify and any missing inputs, such as subnet CIDRs, certificate coverage, SQL type, or the dashboard generator path. Do not guess these values.
