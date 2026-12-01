@@ -1646,4 +1646,38 @@ Do not modify any files, implement Phase C or Phase D, regenerate the project, e
 
 Preserve the existing architecture and approval checkpoints.
 
-Present the findings and wait for my approva
+Present the findings and wait for my Approval
+............
+
+Approved to proceed with controlled Phase C optimization.
+
+1. Baseline preservation:
+    * Create BENCHMARK_BASELINE.md at the current benchmark workspace root.
+    * Record all measured metrics, model settings, timing boundaries, limitations and unresolved findings.
+    * Preserve the existing generated Databricks output and raw source evidence.
+    * Create a separate isolated workspace for Phase C implementation. Do not modify the original migration repository or baseline output.
+2. Approve C1, C2, C3, C5, C6 and C7 only.
+3. Implementation safeguards:
+    * C1: Preserve Step 2 approval decisions, exclusions, unresolved mappings and source evidence identity in a compact checkpoint. A fresh chat must not bypass the approval gate or silently change earlier decisions.
+    * C2: Return functions, constants and imports in a structured summary. Verify the actual generated symbols and detect duplicate definitions before accepting the final output.
+    * C3: Supply exact evidence file paths to each Zone Converter. Missing evidence must be reported, not guessed.
+    * C5: Avoid unnecessary script reads and reruns. Verify exit status and expected output files before declaring success.
+    * C6: Allow one explicitly approved local command to copy unchanged templates. Verify file integrity.
+    * C7: Reuse existing deterministic framework functions to produce the per-zone plan. Add focused unit tests. Do not duplicate existing DAG or notebook naming logic.
+4. Defer C4 and C8. Preserve existing skill-loading and recipe evidence reconciliation behaviour.
+5. Keep Claude Opus 5.5, main agent Max reasoning, Zone Converter High reasoning and the existing context configuration unchanged.
+6. Record all A1–A11 accuracy findings separately. Treat DISCARD_ROW behaviour as high priority. Do not modify transformation semantics, notebook table-writing behaviour or business formulas during this performance optimization.
+7. Preserve the existing seven-step workflow, approval checkpoints, sequential zone conversion and generated code structure.
+
+Do not create new agents, skills or repositories. Do not implement Phase D. Do not regenerate the benchmark project yet. Do not execute Spark or business transformation code, create Databricks bundles, deploy, transfer, commit or push anything.
+
+After implementing the approved changes in the isolated Phase C workspace, run only relevant offline framework tests and present:
+
+* Exact workspace path.
+* Files changed and reasons.
+* Before and after behaviour for each optimization.
+* Unit test results.
+* Risks and remaining limitations.
+* Confirmation that the original repository and baseline output remain unchanged.
+
+Stop and wait for my approval before starting the controlled rebenchmark.
