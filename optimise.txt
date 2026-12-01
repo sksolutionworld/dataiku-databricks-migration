@@ -1621,3 +1621,29 @@ Keep all generated files within the isolated benchmark workspace.
 Report unavailable evidence explicitly. Do not claim historical source parity or logic equivalence without verification.
 
 Stop after Step 7 and present the complete benchmark report for my review.
+
+........
+
+Resume from the completed Steps 1–7 benchmark for MD_CHINA_GAS_DEMAND_POWER_C1_SI.
+
+Before starting Phase C:
+
+1. Verify whether BENCHMARK_BASELINE.md has been created and contains the latest benchmark metrics.
+2. Preserve the existing benchmark results and generated output.
+3. Review the benchmark findings and identify the remaining performance bottlenecks.
+4. Propose a minimal Phase C optimization plan covering:
+    * Main agent reasoning and orchestration overhead.
+    * Zone Converter context consumption.
+    * Unnecessary model requests and repeated file reads.
+    * Reuse of existing deterministic Python utilities.
+    * Reduction of unnecessary token consumption.
+5. For each proposed change, provide the exact file path, current behaviour, proposed change, expected benefit and associated risk.
+6. Identify any transformation accuracy issues that must be resolved independently of performance optimization.
+
+Do not create additional agents or skills.
+
+Do not modify any files, implement Phase C or Phase D, regenerate the project, execute business transformation code, create bundles, deploy, commit or push anything.
+
+Preserve the existing architecture and approval checkpoints.
+
+Present the findings and wait for my approva
