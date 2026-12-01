@@ -1681,3 +1681,36 @@ After implementing the approved changes in the isolated Phase C workspace, run o
 * Confirmation that the original repository and baseline output remain unchanged.
 
 Stop and wait for my approval before starting the controlled rebenchmark.
+
+.........
+
+/migrate-dataiku-project MD_CHINA_GAS_DEMAND_POWER_C1_SI
+
+Start Phase E — Controlled Performance Rebenchmark using the Phase C optimized workspace.
+
+Before proceeding, verify that the currently opened workspace is phasec-MD_CHINA_GAS_DEMAND_POWER_C1_SI and that the optimized Migration Agent instructions, Zone Converter instructions and prompt are loaded.
+
+Use the existing offline source evidence. Confirm that its identity matches the preserved Phase B baseline.
+
+Requirements:
+
+* Use –skip-download.
+* Keep all 24 recipes in scope, with the same exclusion policy as the baseline.
+* Use the existing Phase C optimizations C1, C2, C3, C5, C6 and C7.
+* Preserve the existing skills and recipe reconciliation behaviour.
+* Keep Claude Opus 5.5, Max reasoning for the main agent, High reasoning for the Zone Converter and the 872K context configuration.
+* Preserve the same unresolved catalog, schema, shared dataset and SharePoint decisions as the baseline.
+* Do not implement additional optimizations or Phase D.
+* Do not fix A1–A11 accuracy findings during this benchmark.
+
+Execute only Steps 1–2.
+
+Capture timing, model requests, input tokens, cached tokens, output tokens, usage units, tool calls, errors and retries where available.
+
+Present the deterministic zone plan and compare its recipe coverage and dependencies with the baseline.
+
+Stop after the Step 2 assessment and wait for my explicit approval. After approval, use the new checkpoint mechanism so that Steps 3–7 can resume in a fresh chat.
+
+Do not generate Databricks code yet, execute business transformation code, contact Dataiku or Databricks, create bundles, deploy, transfer, commit or push anything.
+
+Do not modify the baseline workspace or original migration repository.
